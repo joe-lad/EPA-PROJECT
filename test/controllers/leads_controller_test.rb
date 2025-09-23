@@ -54,11 +54,6 @@ class LeadsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to leads_url
   end
 
-  test "shouldn't get index when logged out" do
-    get leads_url
-    assert_redirected_to new_user_session_path()
-  end
-
   test "should get new when logged out" do
     get new_lead_url
     assert_response :success
@@ -70,6 +65,11 @@ class LeadsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to root_path(thanks: true)
+  end
+
+  test "shouldn't get index when logged out" do
+    get leads_url
+    assert_redirected_to new_user_session_path()
   end
 
   test "shouldn't show lead when logged out" do
