@@ -65,3 +65,4 @@ group :test do
 end
 
 gem "sass-rails"
+gem "devise", "~> 4.9"

@@ -11,5 +11,8 @@ module ActiveSupport
     fixtures :all
 
     # Add more helper methods to be used by all tests here...
+    def log_in(user)
+      post new_user_session_path, params: { user: { email: user.email, password: "joelad" } }
+    end
   end
 end

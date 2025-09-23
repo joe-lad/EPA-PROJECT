@@ -1,57 +1,130 @@
-<div id="<%= dom_id lead %>">
-  <p>
-    <strong>Firstname:</strong>
-    <%= lead.FirstName %>
-  </p>
+<% if params[:action] == "show" %>
+  <div class="container d-flex flex-column align-items-center p-5" id="<%= dom_id lead %>">
+    <p class="m-0">
+      <strong>Firstname:</strong>
+      <%= lead.FirstName %>
+    </p>
 
-  <p>
-    <strong>Lastname:</strong>
-    <%= lead.LastName %>
-  </p>
+    <p class="m-0">
+      <strong>Lastname:</strong>
+      <%= lead.LastName %>
+    </p>
 
-  <p>
-    <strong>Companyname:</strong>
-    <%= lead.CompanyName %>
-  </p>
+    <p class="m-0">
+      <strong>Companyname:</strong>
+      <%= lead.CompanyName %>
+    </p>
 
-  <p>
-    <strong>Address:</strong>
-    <%= lead.Address %>
-  </p>
+    <p class="m-0">
+      <strong>Address:</strong>
+      <%= lead.Address %>
+    </p>
 
-  <p>
-    <strong>Employeecount:</strong>
+    <p class="m-0">
+      <strong>Employeecount:</strong>
+      <%= lead.EmployeeCount %>
+    </p>
+
+    <p class="m-0">
+      <strong>Position:</strong>
+      <%= lead.Position %>
+    </p>
+
+    <p class="m-0">
+      <strong>Telephone:</strong>
+      <%= lead.Telephone %>
+    </p>
+
+    <p class="m-0">
+      <strong>Email:</strong>
+      <%= lead.Email %>
+    </p>
+
+    <p class="m-0">
+      <strong>Contactconsent:</strong>
+      <%= lead.ContactConsent %>
+    </p>
+
+    <p class="m-0">
+      <strong>Newsletterconsent:</strong>
+      <%= lead.NewsLetterConsent %>
+    </p>
+
+    <p class="m-0">
+      <strong>Questions:</strong>
+      <%= lead.Questions %>
+    </p>
+    
+    <%= link_to "Edit this lead", edit_lead_path(@lead) %>
+
+    <%= button_to "Destroy this lead", @lead, method: :delete %>
+  </div>
+<% else %>
+  <tr id="<%= dom_id lead %> wasda">
+    <td>
+      <%= link_to lead_path(lead), class: "text-decoration-none text-black" do %>
+        <%= lead.FirstName %>
+      <% end %>
+    </td>
+
+    <td>
+      <%= link_to lead_path(lead), class: "text-decoration-none text-black" do %>
+        <%= lead.LastName %>
+      <% end %>
+    </td>
+
+    <td>
+      <%= link_to lead_path(lead), class: "text-decoration-none text-black" do %>
+        <%= lead.CompanyName %>
+      <% end %>
+    </td>
+
+    <td>
+      <%= link_to lead_path(lead), class: "text-decoration-none text-black" do %>
+        <%= lead.Address %>
+      <% end %>
+    </td>
+
+    <td>
+      <%= link_to lead_path(lead), class: "text-decoration-none text-black" do %>
     <%= lead.EmployeeCount %>
-  </p>
+      <% end %>
+    </td>
 
-  <p>
-    <strong>Position:</strong>
-    <%= lead.Position %>
-  </p>
+    <td>
+      <%= link_to lead_path(lead), class: "text-decoration-none text-black" do %>
+        <%= lead.Position %>
+      <% end %>
+    </td>
 
-  <p>
-    <strong>Telephone:</strong>
-    <%= lead.Telephone %>
-  </p>
+    <td>
+      <%= link_to lead_path(lead), class: "text-decoration-none text-black" do %>
+        <%= lead.Telephone %>
+      <% end %>
+    </td>
 
-  <p>
-    <strong>Email:</strong>
-    <%= lead.Email %>
-  </p>
+    <td>
+      <%= link_to lead_path(lead), class: "text-decoration-none text-black" do %>
+        <%= lead.Email %>
+      <% end %>
+    </td>
 
-  <p>
-    <strong>Contactconsent:</strong>
-    <%= lead.ContactConsent %>
-  </p>
+    <td>
+      <%= link_to lead_path(lead), class: "text-decoration-none text-black" do %>
+        <%= lead.ContactConsent %>
+      <% end %>
+    </td>
 
-  <p>
-    <strong>Newsletterconsent:</strong>
-    <%= lead.NewsLetterConsent %>
-  </p>
+    <td>
+      <%= link_to lead_path(lead), class: "text-decoration-none text-black" do %>
+        <%= lead.NewsLetterConsent %>
+      <% end %>
+    </td>
 
-  <p>
-    <strong>Questions:</strong>
-    <%= lead.Questions %>
-  </p>
-
-</div>
+    <td>
+      <%= link_to lead_path(lead), class: "text-decoration-none text-black" do %>
+        <%= lead.Questions.truncate(10) %>
+      <% end %>
+    </td>
+  </tr>
+<% end %>

@@ -2,15 +2,34 @@
 
 <% content_for :title, "Leads" %>
 
-<h1>Leads</h1>
-
-<div id="leads">
-  <% @leads.each do |lead| %>
-    <%= render lead %>
-    <p>
-      <%= link_to "Show this lead", lead %>
-    </p>
-  <% end %>
+<div class="d-flex justify-content-center">
+  <h1>Leads</h1>
 </div>
 
-<%= link_to "New lead", new_lead_path %>
+<div class="container" id="leads">
+  <div class="table-responsive">
+    <table class="table table-striped xyz-table">
+      <thead>
+        <tr>
+          <th class="rounded-top rounded-end-0">First Name</th>
+          <th>Last Name</th>
+          <th>Company Name</th>
+          <th>Address</th>
+          <th>Employee count</th>
+          <th>Position</th>
+          <th>Tel</th>
+          <th>Email</th>
+          <th>Contact Consent</th>
+          <th>News Letter Consent</th>
+          <th class="rounded-top rounded-start-0">Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @leads.each do |lead| %>
+          <%= render lead %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+

@@ -1,4 +1,5 @@
 class LeadsController < ApplicationController
+  before_action :authenticate_user!, only: %i[ show edit update destroy index ]
   before_action :set_lead, only: %i[ show edit update destroy ]
 
   # GET /leads or /leads.json
@@ -25,7 +26,7 @@ class LeadsController < ApplicationController
 
     respond_to do |format|
       if @lead.save
-        format.html { redirect_to @lead, notice: "Lead was successfully created." }
+        format.html { redirect_to root_path(thanks: true), notice: "Lead was successfully created." }
         format.json { render :show, status: :created, location: @lead }
       else
         format.html { render :new, status: :unprocessable_entity }

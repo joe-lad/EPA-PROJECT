@@ -5,3 +5,22 @@
 .xyz-bg-secondary {
     background-color: #D9D9D9;
 }
+
+.xyz-bg-tertiary {
+    background-color: #418EC4;
+}
+
+.form-label {
+    color: #5D5779;
+}
+
+.xyz-table {
+    tr:last-of-type {
+        td:last-of-type {
+            border-radius: 0px 0px 10px 0px;
+        }
+        td:first-of-type {
+            border-radius: 0px 0px 0px 10px;
+        }
+    }
+}
